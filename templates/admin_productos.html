@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Productos | Panel Administrador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <div class="contenedor admin-header-contenido">
+            <div>
+                <h1>Productos</h1>
+                <p>Administra los productos disponibles en la tienda.</p>
+            </div>
+
+            <div class="admin-header-links">
+                <a href="{{ url_for('admin_dashboard') }}">Panel</a>
+                <a href="{{ url_for('inicio') }}">Ver tienda</a>
+                <a href="{{ url_for('logout') }}">Salir</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <div class="contenedor">
+
+            <section class="admin-tabla-seccion">
+
+                <div class="admin-seccion-titulo admin-titulo-flex">
+                    <div>
+                        <h2>Lista de productos</h2>
+                        <p>Total de productos registrados: {{ productos|length }}</p>
+                    </div>
+
+                    <a href="{{ url_for('admin_nuevo_producto') }}" class="admin-btn-principal">
+                        Nuevo producto
+                    </a>
+                </div>
+
+                {% if productos %}
+
+                <div class="admin-tabla-contenedor">
+                    <table class="admin-tabla">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Imagen</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for producto in productos %}
+                            <tr>
+                                <td>#{{ producto.id_producto }}</td>
+
+                                <td>
+                                    <strong>{{ producto.nombre }}</strong>
+                                    <br>
+                                    <small>{{ producto.descripcion }}</small>
+                                </td>
+
+                                <td>{{ producto.categoria }}</td>
+
+                                <td>{{ producto.precio_formateado }}</td>
+
+                                <td>
+                                    {% if producto.stock > 0 %}
+                                    <span class="estado-pedido estado-pagado">
+                                        {{ producto.stock }} disponibles
+                                    </span>
+                                    {% else %}
+                                    <span class="estado-pedido estado-cancelado">
+                                        Sin stock
+                                    </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if producto.imagen %}
+                                    <div class="admin-producto-imagen-box">
+                                        <img src="{{ url_for('static', filename='img/' + producto.imagen) }}"
+                                            alt="{{ producto.nombre }}">
+                                        <span>{{ producto.imagen }}</span>
+                                    </div>
+                                    {% else %}
+                                    Sin imagen
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <a href="{{ url_for('admin_editar_producto', id_producto=producto.id_producto) }}"
+                                        class="admin-link-tabla">
+                                        Editar
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% else %}
+
+                <div class="admin-vacio">
+                    <h3>No hay productos registrados</h3>
+                    <p>Cuando agregues productos, aparecerán aquí.</p>
+                </div>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo administrador | Panel Administrador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <div class="contenedor admin-header-contenido">
+            <div>
+                <h1>Nuevo administrador</h1>
+                <p>Da de alta usuarios con acceso al panel administrativo.</p>
+            </div>
+
+            <div class="admin-header-links">
+                <a href="{{ url_for('admin_dashboard') }}">Panel</a>
+                <a href="{{ url_for('inicio') }}">Ver tienda</a>
+                <a href="{{ url_for('logout') }}">Salir</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <div class="contenedor">
+
+            <section class="admin-form-card">
+
+                <h2>Crear administrador</h2>
+                <p>Este formulario solo debe usarlo un administrador autorizado.</p>
+
+                {% if mensaje %}
+                <div class="auth-mensaje">
+                    {{ mensaje }}
+                </div>
+                {% endif %}
+
+                {% if exito %}
+                <div class="admin-mensaje-exito">
+                    {{ exito }}
+                </div>
+                {% endif %}
+
+                <form method="POST" class="auth-form">
+
+                    <label>Nombre completo</label>
+                    <input type="text" name="nombre" placeholder="Nombre del administrador" required>
+
+                    <label>Correo electrónico</label>
+                    <input type="email" name="correo" placeholder="correo@ejemplo.com" required>
+
+                    <label>Teléfono</label>
+                    <input type="text" name="telefono" placeholder="Teléfono opcional">
+
+                    <label>Contraseña</label>
+                    <input type="password" name="contrasena" placeholder="Crea una contraseña" required>
+
+                    <label>Confirmar contraseña</label>
+                    <input type="password" name="confirmar_contrasena" placeholder="Repite la contraseña" required>
+
+                    <button type="submit">Crear administrador</button>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

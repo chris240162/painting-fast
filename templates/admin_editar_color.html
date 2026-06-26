@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Editar color | Panel Administrador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <div class="contenedor admin-header-contenido">
+            <div>
+                <h1>Editar color</h1>
+                <p>Actualiza la información del color seleccionado.</p>
+            </div>
+
+            <div class="admin-header-links">
+                <a href="{{ url_for('admin_colores') }}">Colores</a>
+                <a href="{{ url_for('admin_dashboard') }}">Panel</a>
+                <a href="{{ url_for('inicio') }}">Ver tienda</a>
+                <a href="{{ url_for('logout') }}">Salir</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <div class="contenedor">
+
+            <section class="admin-form-card">
+
+                {% if color %}
+
+                <h2>Editar color</h2>
+                <p>Modifica el nombre, código HEX o descripción.</p>
+
+                {% if mensaje %}
+                <div class="auth-mensaje">
+                    {{ mensaje }}
+                </div>
+                {% endif %}
+
+                {% if exito %}
+                <div class="admin-mensaje-exito">
+                    {{ exito }}
+                </div>
+                {% endif %}
+
+                <form method="POST" class="auth-form">
+
+                    <label>Nombre del color</label>
+                    <input type="text" name="nombre" value="{{ color.nombre }}" required>
+
+                    <label>Código HEX</label>
+                    <div class="admin-color-input-grupo">
+                        <input type="color" id="selector-hex" value="{{ color.codigo_hex }}">
+                        <input type="text" name="codigo_hex" id="codigo-hex" value="{{ color.codigo_hex }}" required>
+                    </div>
+
+                    <label>Descripción</label>
+                    <textarea name="descripcion" rows="4">{{ color.descripcion if color.descripcion else '' }}</textarea>
+
+                    <button type="submit">Guardar cambios</button>
+
+                </form>
+
+                {% else %}
+
+                <h2>Color no encontrado</h2>
+                <p>No se pudo encontrar el color seleccionado.</p>
+
+                {% if mensaje %}
+                <div class="auth-mensaje">
+                    {{ mensaje }}
+                </div>
+                {% endif %}
+
+                <br>
+
+                <a href="{{ url_for('admin_colores') }}" class="admin-link-tabla">
+                    ← Volver a colores
+                </a>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const selectorHex = document.getElementById("selector-hex");
+            const codigoHex = document.getElementById("codigo-hex");
+
+            if (!selectorHex || !codigoHex) {
+                return;
+            }
+
+            selectorHex.addEventListener("input", function () {
+                codigoHex.value = selectorHex.value.toUpperCase();
+            });
+
+            codigoHex.addEventListener("input", function () {
+                const valor = codigoHex.value.trim();
+
+                if (/^#[0-9A-Fa-f]{6}$/.test(valor)) {
+                    selectorHex.value = valor;
+                    codigoHex.value = valor.toUpperCase();
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Administrador | Painting-Fast</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <div class="contenedor admin-header-contenido">
+            <div>
+                <h1>Panel de administrador</h1>
+                <p>Bienvenido, {{ session.get("usuario_nombre") }}</p>
+            </div>
+
+            <div class="admin-header-links">
+                <a href="{{ url_for('inicio') }}">Ver tienda</a>
+                <a href="{{ url_for('logout') }}">Salir</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <div class="contenedor">
+
+            <section class="admin-resumen">
+
+                <article class="admin-card">
+                    <span>Clientes</span>
+                    <strong>{{ resumen.clientes }}</strong>
+                    <p>Usuarios registrados como clientes.</p>
+                </article>
+
+                <article class="admin-card">
+                    <span>Administradores</span>
+                    <strong>{{ resumen.administradores }}</strong>
+                    <p>Usuarios con acceso al panel.</p>
+                </article>
+
+                <article class="admin-card">
+                    <span>Pedidos totales</span>
+                    <strong>{{ resumen.pedidos_totales }}</strong>
+                    <p>Pedidos registrados en la tienda.</p>
+                </article>
+
+                <article class="admin-card alerta">
+                    <span>Pendientes</span>
+                    <strong>{{ resumen.pedidos_pendientes }}</strong>
+                    <p>Pedidos que todavía no se pagan.</p>
+                </article>
+
+                <article class="admin-card correcto">
+                    <span>Pagados</span>
+                    <strong>{{ resumen.pedidos_pagados }}</strong>
+                    <p>Pedidos marcados como pagados.</p>
+                </article>
+
+                <article class="admin-card ventas">
+                    <span>Ventas confirmadas</span>
+                    <strong>{{ resumen.ventas_totales_formateado }}</strong>
+                    <p>Suma de pedidos pagados o enviados.</p>
+                </article>
+
+            </section>
+
+            <section class="admin-acciones">
+
+                <a href="{{ url_for('admin_clientes') }}" class="admin-accion-card">
+                    <h3>Clientes</h3>
+                    <p>Ver clientes registrados y sus datos.</p>
+                    <span>Ver clientes →</span>
+                </a>
+
+                <a href="{{ url_for('admin_pedidos') }}" class="admin-accion-card">
+                    <h3>Pedidos</h3>
+                    <p>Revisar pedidos pendientes, pagados y enviados.</p>
+                    <span>Ver pedidos →</span>
+                </a>
+
+                <a href="{{ url_for('admin_productos') }}" class="admin-accion-card">
+                    <h3>Productos</h3>
+                    <p>Ver, crear y editar productos de la tienda.</p>
+                    <span>Ver productos →</span>
+                </a>
+
+                <a href="{{ url_for('admin_colores') }}" class="admin-accion-card">
+                    <h3>Colores</h3>
+                    <p>Ver y administrar los colores disponibles.</p>
+                    <span>Ver colores →</span>
+                </a>
+
+                <a href="{{ url_for('admin_administradores') }}" class="admin-accion-card">
+                    <h3>Administradores</h3>
+                    <p>Ver usuarios con acceso al panel administrativo.</p>
+                    <span>Ver administradores →</span>
+                </a>
+
+                <a href="{{ url_for('admin_nuevo_admin') }}" class="admin-accion-card">
+                    <h3>Nuevo administrador</h3>
+                    <p>Dar de alta administradores desde el panel.</p>
+                    <span>Crear administrador →</span>
+                </a>
+
+            </section>
+
+            <section class="admin-tabla-seccion">
+
+                <div class="admin-seccion-titulo">
+                    <h2>Pedidos recientes</h2>
+                    <p>Últimos pedidos registrados en la base de datos.</p>
+                </div>
+
+                {% if pedidos_recientes %}
+
+                <div class="admin-tabla-contenedor">
+                    <table class="admin-tabla">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Cliente</th>
+                                <th>Correo</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for pedido in pedidos_recientes %}
+                            <tr>
+                                <td>#{{ pedido.id_pedido }}</td>
+                                <td>{{ pedido.cliente }}</td>
+                                <td>{{ pedido.correo }}</td>
+                                <td>{{ pedido.fecha }}</td>
+                                <td>
+                                    <span class="estado-pedido estado-{{ pedido.estado|lower }}">
+                                        {{ pedido.estado }}
+                                    </span>
+                                </td>
+                                <td>{{ pedido.total_formateado }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% else %}
+
+                <div class="admin-vacio">
+                    <h3>No hay pedidos todavía</h3>
+                    <p>Cuando un cliente finalice una compra, aparecerá aquí.</p>
+                </div>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

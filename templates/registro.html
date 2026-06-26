@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro | Painting-Fast</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+
+    <main class="auth-main">
+
+        <section class="auth-card">
+
+            <h1>Crear cuenta</h1>
+            <p>Regístrate como cliente para realizar pedidos.</p>
+
+            {% if mensaje %}
+                <div class="auth-mensaje">
+                    {{ mensaje }}
+                </div>
+            {% endif %}
+
+            <form method="POST" class="auth-form">
+
+                <label>Nombre completo</label>
+                <input type="text" name="nombre" placeholder="Escribe tu nombre" required>
+
+                <label>Correo electrónico</label>
+                <input type="email" name="correo" placeholder="Escribe tu correo" required>
+
+                <label>Teléfono</label>
+                <input type="text" name="telefono" placeholder="Escribe tu teléfono">
+
+                <label>Contraseña</label>
+                <input type="password" name="contrasena" placeholder="Crea una contraseña" required>
+
+                <label>Confirmar contraseña</label>
+                <input type="password" name="confirmar_contrasena" placeholder="Repite tu contraseña" required>
+
+                <button type="submit">Registrarme</button>
+
+            </form>
+
+            <p class="auth-link">
+                ¿Ya tienes cuenta?
+                <a href="{{ url_for('login') }}">Inicia sesión</a>
+            </p>
+
+            <p class="auth-link">
+                <a href="{{ url_for('inicio') }}">← Volver al inicio</a>
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

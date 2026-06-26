@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painting-Fast</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <!-- ================= HEADER SUPERIOR ================= -->
+    <header class="header-principal">
+
+        <div class="contenedor header-contenido">
+
+            <!-- Logo / Nombre de la empresa -->
+            <div class="logo">
+                <a href="#inicio" class="logo-imagen-link">
+                    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Painting-Fast">
+                </a>
+            </div>
+
+            <!-- Barra de búsqueda -->
+            <form class="barra-busqueda">
+                <input type="text" id="buscador-productos" placeholder="Busca tu producto">
+                <button type="submit">🔍</button>
+            </form>
+
+            <!-- Acciones del usuario -->
+            <div class="acciones-usuario">
+                {% if session.get("usuario_nombre") %}
+
+                <a href="#" class="login">👤 {{ session.get("usuario_nombre") }}</a>
+
+                {% if session.get("rol_nombre") == "Administrador" %}
+                <a href="{{ url_for('admin_dashboard') }}" class="login">Panel Admin</a>
+                {% endif %}
+
+                <a href="{{ url_for('logout') }}" class="login">Salir</a>
+
+                {% else %}
+
+                <a href="{{ url_for('login') }}" class="login">👤 Iniciar sesión</a>
+
+                {% endif %}
+
+                <a href="#" class="favoritos">♥</a>
+                <a href="{{ url_for('ver_carrito') }}" class="carrito" id="icono-carrito">
+                    🛒
+                    <span id="contador-carrito">0</span>
+                </a>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MENÚ DE NAVEGACIÓN ================= -->
+    <nav class="menu-navegacion">
+        <div class="contenedor menu-contenido">
+            <a href="#inicio">Inicio</a>
+            <a href="#productos">Productos</a>
+            <a href="#colores">Colores</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </nav>
+
+
+    <!-- ================= SECCIÓN INICIO ================= -->
+    <main>
+
+        <section id="inicio" class="seccion-inicio">
+
+            <div class="contenedor inicio-contenido">
+
+                <div class="inicio-texto">
+                    <h1>Pintura inteligente para un aire más limpio</h1>
+
+                    <p>
+                        En Painting-Fast desarrollamos pinturas fotocatalíticas capaces de
+                        aprovechar la luz solar y ambiental para ayudar a reducir contaminantes
+                        presentes en el aire.
+                    </p>
+
+                    <p>
+                        Nuestra tecnología transforma muros, fachadas y espacios interiores
+                        en superficies activas que protegen, decoran y contribuyen al cuidado
+                        del medio ambiente.
+                    </p>
+
+                    <div class="botones-inicio">
+                        <a href="#productos" class="btn btn-principal">Ver productos</a>
+                        <a href="#contacto" class="btn btn-secundario">Cotizar proyecto</a>
+                    </div>
+                </div>
+
+                <div class="inicio-imagen">
+                    <div class="hero-logo-card">
+                        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Painting-Fast">
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BANNER INFORMATIVO ================= -->
+        <section class="banner-color">
+
+            <div class="contenedor banner-contenido">
+                <div>
+                    <h2>Todo tiene color, encuentra el tuyo</h2>
+                    <p>Te ayudamos a elegir la pintura ideal para tu proyecto.</p>
+                </div>
+
+                <a href="#colores" class="btn-banner">Ver colores</a>
+            </div>
+
+        </section>
+
+
+        <!-- ================= ¿CÓMO FUNCIONA? ================= -->
+        <section class="seccion-funcionamiento seccion-funcionamiento-fondo">
+
+            <div class="contenedor">
+
+                <div class="titulo-seccion">
+                    <h2>¿Cómo funciona nuestra pintura?</h2>
+                    <p>
+                        La pintura fotocatalítica utiliza nanopartículas que se activan con la luz
+                        para ayudar a degradar contaminantes del ambiente.
+                    </p>
+                </div>
+
+                <div class="tarjetas-info">
+
+                    <article class="tarjeta-info">
+                        <div class="icono-info">☀️</div>
+                        <h3>Activación con luz</h3>
+                        <p>
+                            La luz solar o ambiental activa las nanopartículas presentes en el recubrimiento.
+                        </p>
+                    </article>
+
+                    <article class="tarjeta-info">
+                        <div class="icono-info">🌫️</div>
+                        <h3>Reducción de contaminantes</h3>
+                        <p>
+                            Ayuda a degradar contaminantes como óxidos de nitrógeno y compuestos orgánicos volátiles.
+                        </p>
+                    </article>
+
+                    <article class="tarjeta-info">
+                        <div class="icono-info">🌱</div>
+                        <h3>Solución sostenible</h3>
+                        <p>
+                            Contribuye a crear espacios más limpios, saludables y amigables con el medio ambiente.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PRODUCTOS ================= -->
+        <section id="productos" class="seccion-productos">
+
+            <div class="contenedor">
+
+                <div class="titulo-seccion">
+                    <h2>Productos destacados 🏆</h2>
+                    <p>Explora nuestras líneas de pintura fotocatalítica.</p>
+                </div>
+
+
+                <!-- Líneas principales -->
+                <div class="lineas-producto">
+
+                    <article class="linea-card">
+                        <h3>Industrial y Fachadas</h3>
+                        <p>
+                            Diseñada para constructoras, infraestructura urbana, edificios y proyectos industriales.
+                        </p>
+                        <span>Lotes de 100 kg o más</span>
+                    </article>
+
+                    <article class="linea-card">
+                        <h3>Sanitaria y Comercial</h3>
+                        <p>
+                            Ideal para hospitales, oficinas, escuelas, hoteles y espacios de alta ocupación.
+                        </p>
+                        <span>Cubeta de 19 L</span>
+                    </article>
+
+                    <article class="linea-card">
+                        <h3>Residencial Premium</h3>
+                        <p>
+                            Pensada para hogares, interiores modernos y consumidores eco-friendly.
+                        </p>
+                        <span>Galón de 4 L / Litro de 1 L</span>
+                    </article>
+
+                </div>
+
+
+                <section class="seccion-productos" id="productos">
+
+                    <div class="encabezado-productos">
+                        <h2>Productos disponibles</h2>
+                        <p>Explora nuestras presentaciones de pintura fotocatalítica.</p>
+                    </div>
+
+                    <div class="catalogo-productos">
+
+                        {% if productos %}
+
+                        {% for producto in productos %}
+                        <article class="tarjeta-producto">
+
+                            <div class="tarjeta-superior">
+                                <span class="producto-chip">
+                                    {{ producto.categoria }}
+                                </span>
+
+                                <span class="producto-favorito">♡</span>
+                            </div>
+
+                            <div class="producto-imagen">
+                                {% if producto.imagen %}
+                                <img src="{{ url_for('static', filename='img/' + producto.imagen) }}"
+                                    alt="{{ producto.nombre }}" class="producto-img-real">
+                                {% else %}
+                                <div class="producto-placeholder">
+                                    PF
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="producto-info">
+                                <h3>{{ producto.nombre }}</h3>
+
+                                <p class="producto-mini">
+                                    Presentación disponible en nuestra línea {{ producto.categoria }}.
+                                </p>
+
+                                <div class="producto-meta">
+                                    <span class="stock-badge">
+                                        Stock: {{ producto.stock }}
+                                    </span>
+                                </div>
+
+                                <div class="producto-footer">
+                                    <div class="precio-bloque">
+                                        <span>Precio</span>
+                                        <strong>{{ producto.precio_formateado }}</strong>
+                                    </div>
+
+                                    <a href="{{ url_for('detalle_producto', id_producto=producto.id_producto) }}"
+                                        class="btn-detalles">
+                                        Ver detalles
+                                    </a>
+                                </div>
+                            </div>
+
+                        </article>
+                        {% endfor %}
+
+                        {% else %}
+
+                        <p class="mensaje-vacio">
+                            Todavía no hay productos registrados en la base de datos.
+                        </p>
+
+                        {% endif %}
+
+                    </div>
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= COLORES ================= -->
+        <section id="colores" class="seccion-colores">
+
+            <div class="contenedor">
+
+                <div class="titulo-seccion">
+                    <h2>Colores minerales</h2>
+                    <p>
+                        Tonos inspirados en la naturaleza, creados para durar y mantener sus propiedades.
+                    </p>
+                </div>
+
+                <div class="grupo-colores">
+
+                    <article class="color-card">
+                        <div class="muestra-color blanco-titanio"></div>
+                        <h3>Blanco Titanio</h3>
+                        <p>Color base, limpio y luminoso.</p>
+                    </article>
+
+                    <article class="color-card">
+                        <div class="muestra-color gris-industrial"></div>
+                        <h3>Gris Industrial</h3>
+                        <p>Ideal para fachadas modernas y espacios urbanos.</p>
+                    </article>
+
+                    <article class="color-card">
+                        <div class="muestra-color arena"></div>
+                        <h3>Arena del Desierto</h3>
+                        <p>Tono cálido para interiores residenciales.</p>
+                    </article>
+
+                    <article class="color-card">
+                        <div class="muestra-color terracota"></div>
+                        <h3>Terracota</h3>
+                        <p>Color arcilloso para fachadas y muros decorativos.</p>
+                    </article>
+
+                    <article class="color-card">
+                        <div class="muestra-color verde-oliva"></div>
+                        <h3>Verde Oliva Pálido</h3>
+                        <p>Evoca frescura, salud y ecología.</p>
+                    </article>
+
+                    <article class="color-card">
+                        <div class="muestra-color azul-cobalto"></div>
+                        <h3>Azul Cobalto Atenuado</h3>
+                        <p>Tono elegante con estilo tecnológico.</p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= NOSOTROS ================= -->
+        <section id="nosotros" class="seccion-nosotros">
+
+            <div class="contenedor nosotros-contenido">
+
+                <div class="nosotros-texto">
+
+                    <h2>¿Quiénes somos?</h2>
+
+                    <p>
+                        Painting-Fast es una empresa enfocada en el desarrollo de pinturas inteligentes
+                        con tecnología fotocatalítica. Nuestro objetivo es crear recubrimientos que no
+                        solo decoren y protejan superficies, sino que también ayuden a mejorar la calidad
+                        del aire.
+                    </p>
+
+                    <p>
+                        Nacimos con la idea de transformar paredes comunes en superficies activas capaces
+                        de contribuir al cuidado del medio ambiente. Combinamos innovación, nanotecnología
+                        y responsabilidad ecológica para ofrecer soluciones modernas, duraderas y sustentables.
+                    </p>
+
+                </div>
+
+                <div class="nosotros-valores">
+
+                    <article class="valor-card">
+                        <h3>Misión</h3>
+                        <p>
+                            Desarrollar pinturas fotocatalíticas sostenibles que ayuden a mejorar la calidad
+                            del aire y protejan las superficies con tecnología duradera.
+                        </p>
+                    </article>
+
+                    <article class="valor-card">
+                        <h3>Visión</h3>
+                        <p>
+                            Ser una empresa reconocida por ofrecer soluciones innovadoras en recubrimientos
+                            ecológicos para hogares, empresas e infraestructura urbana.
+                        </p>
+                    </article>
+
+                    <article class="valor-card">
+                        <h3>Valores</h3>
+                        <p>
+                            Innovación, sostenibilidad, calidad, responsabilidad ambiental y compromiso con la salud.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CONTACTO ================= -->
+        <section id="contacto" class="seccion-contacto">
+
+            <div class="contenedor">
+
+                <div class="titulo-seccion">
+                    <h2>Contacto</h2>
+                    <p>Comunícate con nosotros para cotizaciones, pedidos o asesoría.</p>
+                </div>
+
+                <div class="contacto-contenido">
+
+                    <div class="contacto-info">
+
+                        <h3>Datos de contacto</h3>
+
+                        <p><strong>📍 Ubicación:</strong> Av. Industrial Vallejo #742, Col. Industrial Vallejo,
+                            Azcapotzalco, CDMX.</p>
+
+                        <p><strong>📞 Teléfono / WhatsApp:</strong> +52 55 4912 8374</p>
+
+                        <p><strong>✉️ Correo:</strong> contacto@silicatotech.com.mx</p>
+
+                        <p><strong>⏰ Horario:</strong> Lunes a Viernes, 8:00 AM – 6:00 PM</p>
+
+                    </div>
+
+                    <form class="formulario-contacto">
+
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre">
+
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo" name="correo" placeholder="Escribe tu correo">
+
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje"></textarea>
+
+                        <button type="submit" class="btn-enviar">
+                            Enviar mensaje
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+
+        <div class="contenedor footer-contenido">
+
+            <div class="footer-marca">
+                <h2>Painting-Fast</h2>
+                <p>Pintura inteligente para un aire más limpio.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#productos">Productos</a>
+                <a href="#colores">Colores</a>
+                <a href="#nosotros">Nosotros</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+
+        </div>
+
+        <div class="footer-copy">
+            <p>&copy; 2026 Painting-Fast. Proyecto académico.</p>
+        </div>
+
+    </footer>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>

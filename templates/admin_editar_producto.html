@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Editar producto | Panel Administrador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <div class="contenedor admin-header-contenido">
+            <div>
+                <h1>Editar producto</h1>
+                <p>Actualiza la información del producto seleccionado.</p>
+            </div>
+
+            <div class="admin-header-links">
+                <a href="{{ url_for('admin_productos') }}">Productos</a>
+                <a href="{{ url_for('admin_dashboard') }}">Panel</a>
+                <a href="{{ url_for('inicio') }}">Ver tienda</a>
+                <a href="{{ url_for('logout') }}">Salir</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <div class="contenedor">
+
+            <section class="admin-form-card">
+
+                {% if producto %}
+
+                <h2>Editar producto</h2>
+                <p>Modifica los datos y guarda los cambios.</p>
+
+                {% if mensaje %}
+                <div class="auth-mensaje">
+                    {{ mensaje }}
+                </div>
+                {% endif %}
+
+                {% if exito %}
+                <div class="admin-mensaje-exito">
+                    {{ exito }}
+                </div>
+                {% endif %}
+
+                <form method="POST" class="auth-form">
+
+                    <label>Nombre del producto</label>
+                    <input type="text" name="nombre" value="{{ producto.nombre }}" required>
+
+                    <label>Descripción</label>
+                    <textarea name="descripcion" rows="4" required>{{ producto.descripcion }}</textarea>
+
+                    <label>Precio</label>
+                    <input type="number" name="precio" step="0.01" min="0" value="{{ producto.precio }}" required>
+
+                    <label>Stock</label>
+                    <input type="number" name="stock" min="0" value="{{ producto.stock }}" required>
+
+                    <label>Imagen</label>
+                    <input type="text" name="imagen" value="{{ producto.imagen }}">
+
+                    <label>Categoría</label>
+                    <select name="id_categoria" required>
+                        {% for categoria in categorias %}
+                        <option value="{{ categoria.id_categoria }}"
+                            {% if categoria.id_categoria == producto.id_categoria %}selected{% endif %}>
+                            {{ categoria.nombre }}
+                        </option>
+                        {% endfor %}
+                    </select>
+
+                    <button type="submit">Guardar cambios</button>
+
+                </form>
+
+                {% else %}
+
+                <h2>Producto no encontrado</h2>
+                <p>No se pudo encontrar el producto seleccionado.</p>
+
+                {% if mensaje %}
+                <div class="auth-mensaje">
+                    {{ mensaje }}
+                </div>
+                {% endif %}
+
+                <br>
+
+                <a href="{{ url_for('admin_productos') }}" class="admin-link-tabla">
+                    ← Volver a productos
+                </a>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

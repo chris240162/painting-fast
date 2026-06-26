@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del producto | Painting-Fast</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER SUPERIOR -->
+    <header class="header-principal">
+        <div class="contenedor header-contenido">
+
+            <div class="logo">
+                <a href="{{ url_for('inicio') }}" class="logo-imagen-link">
+                    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Painting-Fast">
+                </a>
+            </div>
+
+            <form class="barra-busqueda">
+                <input type="text" placeholder="Busca tu producto">
+                <button type="submit">🔍</button>
+            </form>
+
+            <div class="acciones-usuario">
+                {% if session.get("usuario_nombre") %}
+
+                <a href="#" class="login">👤 {{ session.get("usuario_nombre") }}</a>
+
+                {% if session.get("rol_nombre") == "Administrador" %}
+                <a href="{{ url_for('admin_dashboard') }}" class="login">Panel Admin</a>
+                {% endif %}
+
+                <a href="{{ url_for('logout') }}" class="login">Salir</a>
+
+                {% else %}
+
+                <a href="{{ url_for('login') }}" class="login">👤 Iniciar sesión</a>
+
+                {% endif %}
+
+                <a href="#" class="favoritos">♥</a>
+                <a href="{{ url_for('ver_carrito') }}" class="carrito" id="icono-carrito">
+                    🛒
+                    <span id="contador-carrito">0</span>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- MENÚ -->
+    <nav class="menu-navegacion">
+        <div class="contenedor menu-contenido">
+            <a href="{{ url_for('inicio') }}#inicio">Inicio</a>
+            <a href="{{ url_for('inicio') }}#productos">Productos</a>
+            <a href="{{ url_for('inicio') }}#colores">Colores</a>
+            <a href="{{ url_for('inicio') }}#nosotros">Nosotros</a>
+            <a href="{{ url_for('inicio') }}#contacto">Contacto</a>
+        </div>
+    </nav>
+
+
+    <main class="detalle-main">
+
+        <div class="contenedor">
+
+            <div class="detalle-volver">
+                <a href="{{ url_for('inicio') }}#productos">← Volver a productos</a>
+            </div>
+
+            {% if producto %}
+
+            <section class="detalle-producto">
+
+                <!-- Imagen en pausa por ahora -->
+                <div class="detalle-imagen">
+                    {% if producto.imagen %}
+                    <img src="{{ url_for('static', filename='img/' + producto.imagen) }}" alt="{{ producto.nombre }}"
+                        class="detalle-img-real">
+                    {% else %}
+                    <div class="detalle-placeholder">
+                        PF
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="detalle-info">
+
+                    <p class="detalle-categoria">
+                        {{ producto.categoria }}
+                    </p>
+
+                    <h1>{{ producto.nombre }}</h1>
+
+                    <p class="detalle-descripcion">
+                        {{ producto.descripcion }}
+                    </p>
+
+                    <p class="detalle-precio">
+                        {{ producto.precio_formateado }}
+                    </p>
+
+                    <div class="detalle-colores">
+
+                        <h3>Selecciona un color</h3>
+
+                        <div class="selector-colores" id="selector-colores">
+
+                            {% for color in colores %}
+
+                            <button type="button" class="color-opcion" data-id="{{ color.id_color }}"
+                                data-nombre="{{ color.nombre }}" data-hex="{{ color.codigo_hex }}">
+                                <span class="color-circulo"></span>
+
+                                <span class="color-nombre">
+                                    {{ color.nombre }}
+                                </span>
+                            </button>
+
+                            {% endfor %}
+
+                        </div>
+
+                        <p class="color-seleccionado" id="color-seleccionado-texto">
+                            Ningún color seleccionado.
+                        </p>
+
+                    </div>
+
+                    <div class="detalle-opciones">
+
+                        <div class="opcion-caja">
+                            <span>Disponibilidad</span>
+                            <strong>Stock disponible: {{ producto.stock }}</strong>
+                        </div>
+
+                        <div class="opcion-caja">
+                            <span>Aplicación recomendada</span>
+                            <strong>Muros, fachadas e interiores</strong>
+                        </div>
+
+                        <div class="opcion-caja">
+                            <span>Tecnología</span>
+                            <strong>Fotocatálisis activa con luz</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="detalle-beneficios">
+                        <h3>Beneficios principales</h3>
+
+                        <ul>
+                            <li>Ayuda a reducir contaminantes presentes en el aire.</li>
+                            <li>Recubrimiento sustentable y de alta durabilidad.</li>
+                            <li>Ideal para proyectos ecológicos, comerciales y residenciales.</li>
+                        </ul>
+                    </div>
+
+                    <div class="detalle-compra">
+
+                        <div class="detalle-cantidad">
+                            <label>Cantidad</label>
+
+                            <div class="control-cantidad">
+                                <button type="button" class="btn-restar">-</button>
+                                <span id="cantidad-producto">1</span>
+                                <button type="button" class="btn-sumar">+</button>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-agregar-carrito" data-id="{{ producto.id_producto }}"
+                            data-nombre="{{ producto.nombre }}" data-precio="{{ producto.precio }}"
+                            data-stock="{{ producto.stock }}" data-imagen="{{ producto.imagen }}">
+                            Agregar al carrito
+                        </button>
+
+                    </div>
+
+                    <div class="detalle-aviso">
+                        💡 Para cotizar pedidos grandes, comunícate con nuestro equipo de ventas.
+                    </div>
+
+                </div>
+
+            </section>
+
+            {% else %}
+
+            <section class="detalle-no-encontrado">
+                <h1>Producto no encontrado</h1>
+                <p>El producto que buscas no existe o fue eliminado.</p>
+                <a href="{{ url_for('inicio') }}#productos">Volver al catálogo</a>
+            </section>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <div class="contenedor footer-contenido">
+
+            <div class="footer-marca">
+                <h2>Painting-Fast</h2>
+                <p>Pintura inteligente para un aire más limpio.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="{{ url_for('inicio') }}#inicio">Inicio</a>
+                <a href="{{ url_for('inicio') }}#productos">Productos</a>
+                <a href="{{ url_for('inicio') }}#colores">Colores</a>
+                <a href="{{ url_for('inicio') }}#nosotros">Nosotros</a>
+                <a href="{{ url_for('inicio') }}#contacto">Contacto</a>
+            </div>
+
+        </div>
+
+        <div class="footer-copy">
+            <p>&copy; 2026 Painting-Fast. Proyecto académico.</p>
+        </div>
+
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

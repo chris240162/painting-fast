@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Clientes | Panel Administrador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <div class="contenedor admin-header-contenido">
+            <div>
+                <h1>Clientes registrados</h1>
+                <p>Consulta los usuarios registrados como clientes.</p>
+            </div>
+
+            <div class="admin-header-links">
+                <a href="{{ url_for('admin_dashboard') }}">Panel</a>
+                <a href="{{ url_for('inicio') }}">Ver tienda</a>
+                <a href="{{ url_for('logout') }}">Salir</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <div class="contenedor">
+
+            <section class="admin-tabla-seccion">
+
+                <div class="admin-seccion-titulo">
+                    <h2>Lista de clientes</h2>
+                    <p>Total de clientes registrados: {{ clientes|length }}</p>
+                </div>
+
+                {% if clientes %}
+
+                <div class="admin-tabla-contenedor">
+                    <table class="admin-tabla">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Correo</th>
+                                <th>Teléfono</th>
+                                <th>Rol</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for cliente in clientes %}
+                            <tr>
+                                <td>#{{ cliente.id_usuario }}</td>
+                                <td>{{ cliente.nombre }}</td>
+                                <td>{{ cliente.correo }}</td>
+                                <td>
+                                    {% if cliente.telefono %}
+                                        {{ cliente.telefono }}
+                                    {% else %}
+                                        Sin teléfono
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="estado-pedido estado-pagado">
+                                        {{ cliente.rol }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% else %}
+
+                <div class="admin-vacio">
+                    <h3>No hay clientes registrados</h3>
+                    <p>Cuando alguien cree una cuenta, aparecerá aquí.</p>
+                </div>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle de pedido | Panel Administrador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <div class="contenedor admin-header-contenido">
+            <div>
+                {% if pedido %}
+                <h1>Pedido #{{ pedido.id_pedido }}</h1>
+                <p>Detalle completo del pedido seleccionado.</p>
+                {% else %}
+                <h1>Pedido no encontrado</h1>
+                <p>No se encontró información para este pedido.</p>
+                {% endif %}
+            </div>
+
+            <div class="admin-header-links">
+                <a href="{{ url_for('admin_pedidos') }}">Pedidos</a>
+                <a href="{{ url_for('admin_dashboard') }}">Panel</a>
+                <a href="{{ url_for('inicio') }}">Ver tienda</a>
+                <a href="{{ url_for('logout') }}">Salir</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <div class="contenedor">
+
+            {% if pedido %}
+
+            <section class="admin-detalle-grid">
+
+                <article class="admin-detalle-card">
+                    <h2>Información del pedido</h2>
+
+                    <div class="admin-detalle-linea">
+                        <span>ID pedido</span>
+                        <strong>#{{ pedido.id_pedido }}</strong>
+                    </div>
+
+                    <div class="admin-detalle-linea">
+                        <span>Fecha</span>
+                        <strong>{{ pedido.fecha_formateada }}</strong>
+                    </div>
+
+                    <div class="admin-detalle-linea">
+                        <span>Estado</span>
+                        <strong>
+                            <span class="estado-pedido estado-{{ pedido.estado|lower }}">
+                                {{ pedido.estado }}
+                            </span>
+                        </strong>
+                    </div>
+                    <form method="POST"
+                        action="{{ url_for('admin_cambiar_estado_pedido', id_pedido=pedido.id_pedido) }}"
+                        class="admin-form-estado">
+
+                        <label>Cambiar estado del pedido</label>
+
+                        <div class="admin-cambiar-estado">
+                            <select name="estado" required>
+                                <option value="Pendiente" {% if pedido.estado=="Pendiente" %}selected{% endif %}>
+                                    Pendiente
+                                </option>
+
+                                <option value="Pagado" {% if pedido.estado=="Pagado" %}selected{% endif %}>
+                                    Pagado
+                                </option>
+
+                                <option value="Enviado" {% if pedido.estado=="Enviado" %}selected{% endif %}>
+                                    Enviado
+                                </option>
+
+                                <option value="Cancelado" {% if pedido.estado=="Cancelado" %}selected{% endif %}>
+                                    Cancelado
+                                </option>
+                            </select>
+
+                            <button type="submit">
+                                Guardar
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <div class="admin-detalle-linea total">
+                        <span>Total</span>
+                        <strong>{{ pedido.total_formateado }}</strong>
+                    </div>
+                </article>
+
+                <article class="admin-detalle-card">
+                    <h2>Información del cliente</h2>
+
+                    <div class="admin-detalle-linea">
+                        <span>Nombre</span>
+                        <strong>{{ pedido.cliente }}</strong>
+                    </div>
+
+                    <div class="admin-detalle-linea">
+                        <span>Correo</span>
+                        <strong>{{ pedido.correo }}</strong>
+                    </div>
+
+                    <div class="admin-detalle-linea">
+                        <span>Teléfono</span>
+                        <strong>
+                            {% if pedido.telefono %}
+                            {{ pedido.telefono }}
+                            {% else %}
+                            Sin teléfono
+                            {% endif %}
+                        </strong>
+                    </div>
+                </article>
+
+            </section>
+
+            <section class="admin-tabla-seccion">
+
+                <div class="admin-seccion-titulo">
+                    <h2>Productos del pedido</h2>
+                    <p>Lista de productos, colores y cantidades solicitadas.</p>
+                </div>
+
+                {% if detalles %}
+
+                <div class="admin-tabla-contenedor">
+                    <table class="admin-tabla">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Color</th>
+                                <th>Cantidad</th>
+                                <th>Precio unitario</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for detalle in detalles %}
+                            <tr>
+                                <td>{{ detalle.producto }}</td>
+
+                                <td>
+                                    <span class="admin-color-mini" data-color="{{ detalle.codigo_hex }}"></span>
+                                    {{ detalle.color }}
+                                </td>
+
+                                <td>{{ detalle.cantidad }}</td>
+                                <td>{{ detalle.precio_unitario_formateado }}</td>
+                                <td>{{ detalle.subtotal_formateado }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% else %}
+
+                <div class="admin-vacio">
+                    <h3>Este pedido no tiene productos registrados</h3>
+                    <p>Revisa la tabla detalle_pedido en la base de datos.</p>
+                </div>
+
+                {% endif %}
+
+            </section>
+
+            {% else %}
+
+            <section class="admin-tabla-seccion">
+                <div class="admin-vacio">
+                    <h3>Pedido no encontrado</h3>
+                    <p>El pedido no existe o fue eliminado.</p>
+                    <br>
+                    <a href="{{ url_for('admin_pedidos') }}" class="admin-link-tabla">
+                        ← Volver a pedidos
+                    </a>
+                </div>
+            </section>
+
+            {% endif %}
+
+        </div>
+
+    </main>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const colores = document.querySelectorAll(".admin-color-mini");
+
+            colores.forEach(function (color) {
+                color.style.backgroundColor = color.dataset.color;
+            });
+        });
+    </script>
+
+</body>
+
+</html>

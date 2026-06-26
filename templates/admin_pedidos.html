@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pedidos | Panel Administrador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <div class="contenedor admin-header-contenido">
+            <div>
+                <h1>Pedidos</h1>
+                <p>Revisa los pedidos pendientes, pagados, enviados o cancelados.</p>
+            </div>
+
+            <div class="admin-header-links">
+                <a href="{{ url_for('admin_dashboard') }}">Panel</a>
+                <a href="{{ url_for('inicio') }}">Ver tienda</a>
+                <a href="{{ url_for('logout') }}">Salir</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <div class="contenedor">
+
+            <section class="admin-tabla-seccion">
+
+                <div class="admin-seccion-titulo">
+                    <h2>Lista de pedidos</h2>
+                    <p>Filtro actual: <strong>{{ estado_filtro }}</strong></p>
+                </div>
+
+                <div class="admin-filtros">
+                    {% for estado in estados_validos %}
+                    <a href="{{ url_for('admin_pedidos', estado=estado) }}"
+                        class="{% if estado_filtro == estado %}activo{% endif %}">
+                        {{ estado }}
+                    </a>
+                    {% endfor %}
+                </div>
+
+                {% if pedidos %}
+
+                <div class="admin-tabla-contenedor">
+                    <table class="admin-tabla">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Cliente</th>
+                                <th>Correo</th>
+                                <th>Fecha</th>
+                                <th>Artículos</th>
+                                <th>Estado</th>
+                                <th>Total</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for pedido in pedidos %}
+                            <tr>
+                                <td>#{{ pedido.id_pedido }}</td>
+                                <td>{{ pedido.cliente }}</td>
+                                <td>{{ pedido.correo }}</td>
+                                <td>{{ pedido.fecha_formateada }}</td>
+                                <td>{{ pedido.articulos }}</td>
+                                <td>
+                                    <span class="estado-pedido estado-{{ pedido.estado|lower }}">
+                                        {{ pedido.estado }}
+                                    </span>
+                                </td>
+                                <td>{{ pedido.total_formateado }}</td>
+                                <td>
+                                    <a href="{{ url_for('admin_detalle_pedido', id_pedido=pedido.id_pedido) }}"
+                                        class="admin-link-tabla">
+                                        Ver detalle
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% else %}
+
+                <div class="admin-vacio">
+                    <h3>No hay pedidos con este filtro</h3>
+                    <p>Cuando existan pedidos en esta categoría, aparecerán aquí.</p>
+                </div>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

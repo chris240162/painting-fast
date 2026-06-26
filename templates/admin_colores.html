@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Colores | Panel Administrador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <div class="contenedor admin-header-contenido">
+            <div>
+                <h1>Colores</h1>
+                <p>Administra los colores disponibles para los productos.</p>
+            </div>
+
+            <div class="admin-header-links">
+                <a href="{{ url_for('admin_dashboard') }}">Panel</a>
+                <a href="{{ url_for('inicio') }}">Ver tienda</a>
+                <a href="{{ url_for('logout') }}">Salir</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <div class="contenedor">
+
+            <section class="admin-tabla-seccion">
+
+                <div class="admin-seccion-titulo admin-titulo-flex">
+                    <div>
+                        <h2>Lista de colores</h2>
+                        <p>Total de colores registrados: {{ colores|length }}</p>
+                    </div>
+
+                    <a href="{{ url_for('admin_nuevo_color') }}" class="admin-btn-principal">
+                        Nuevo color
+                    </a>
+                </div>
+
+                {% if colores %}
+
+                <div class="admin-tabla-contenedor">
+                    <table class="admin-tabla">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Muestra</th>
+                                <th>Nombre</th>
+                                <th>Código HEX</th>
+                                <th>Descripción</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for color in colores %}
+                            <tr>
+                                <td>#{{ color.id_color }}</td>
+
+                                <td>
+                                    <span class="admin-color-preview" data-color="{{ color.codigo_hex }}"></span>
+                                </td>
+
+                                <td>
+                                    <strong>{{ color.nombre }}</strong>
+                                </td>
+
+                                <td>{{ color.codigo_hex }}</td>
+
+                                <td>
+                                    {% if color.descripcion %}
+                                    {{ color.descripcion }}
+                                    {% else %}
+                                    Sin descripción
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <a href="{{ url_for('admin_editar_color', id_color=color.id_color) }}"
+                                        class="admin-link-tabla">
+                                        Editar
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% else %}
+
+                <div class="admin-vacio">
+                    <h3>No hay colores registrados</h3>
+                    <p>Cuando agregues colores, aparecerán aquí.</p>
+                </div>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const muestras = document.querySelectorAll(".admin-color-preview");
+
+            muestras.forEach(function (muestra) {
+                muestra.style.backgroundColor = muestra.dataset.color;
+            });
+        });
+    </script>
+
+</body>
+
+</html>

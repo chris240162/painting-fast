@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo color | Panel Administrador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <div class="contenedor admin-header-contenido">
+            <div>
+                <h1>Nuevo color</h1>
+                <p>Registra un color nuevo para los productos.</p>
+            </div>
+
+            <div class="admin-header-links">
+                <a href="{{ url_for('admin_colores') }}">Colores</a>
+                <a href="{{ url_for('admin_dashboard') }}">Panel</a>
+                <a href="{{ url_for('inicio') }}">Ver tienda</a>
+                <a href="{{ url_for('logout') }}">Salir</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <div class="contenedor">
+
+            <section class="admin-form-card">
+
+                <h2>Crear color</h2>
+                <p>Agrega el nombre, código HEX y descripción del color.</p>
+
+                {% if mensaje %}
+                <div class="auth-mensaje">
+                    {{ mensaje }}
+                </div>
+                {% endif %}
+
+                {% if exito %}
+                <div class="admin-mensaje-exito">
+                    {{ exito }}
+                </div>
+                {% endif %}
+
+                <form method="POST" class="auth-form">
+
+                    <label>Nombre del color</label>
+                    <input type="text" name="nombre" placeholder="Ej. Azul Marino" required>
+
+                    <label>Código HEX</label>
+                    <div class="admin-color-input-grupo">
+                        <input type="color" id="selector-hex" value="#08718F">
+                        <input type="text" name="codigo_hex" id="codigo-hex" placeholder="Ej. #08718F" required>
+                    </div>
+
+                    <label>Descripción</label>
+                    <textarea name="descripcion" rows="4" placeholder="Describe el color"></textarea>
+
+                    <button type="submit">Crear color</button>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const selectorHex = document.getElementById("selector-hex");
+            const codigoHex = document.getElementById("codigo-hex");
+
+            if (!selectorHex || !codigoHex) {
+                return;
+            }
+
+            codigoHex.value = selectorHex.value.toUpperCase();
+
+            selectorHex.addEventListener("input", function () {
+                codigoHex.value = selectorHex.value.toUpperCase();
+            });
+
+            codigoHex.addEventListener("input", function () {
+                const valor = codigoHex.value.trim();
+
+                if (/^#[0-9A-Fa-f]{6}$/.test(valor)) {
+                    selectorHex.value = valor;
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

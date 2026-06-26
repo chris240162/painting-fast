@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo producto | Panel Administrador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <div class="contenedor admin-header-contenido">
+            <div>
+                <h1>Nuevo producto</h1>
+                <p>Registra un producto nuevo en la tienda.</p>
+            </div>
+
+            <div class="admin-header-links">
+                <a href="{{ url_for('admin_productos') }}">Productos</a>
+                <a href="{{ url_for('admin_dashboard') }}">Panel</a>
+                <a href="{{ url_for('inicio') }}">Ver tienda</a>
+                <a href="{{ url_for('logout') }}">Salir</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <div class="contenedor">
+
+            <section class="admin-form-card">
+
+                <h2>Crear producto</h2>
+                <p>Agrega nombre, descripción, precio, stock, imagen y categoría.</p>
+
+                {% if mensaje %}
+                <div class="auth-mensaje">
+                    {{ mensaje }}
+                </div>
+                {% endif %}
+
+                {% if exito %}
+                <div class="admin-mensaje-exito">
+                    {{ exito }}
+                </div>
+                {% endif %}
+
+                <form method="POST" class="auth-form">
+
+                    <label>Nombre del producto</label>
+                    <input type="text" name="nombre" placeholder="Ej. Pintura Premium 10L" required>
+
+                    <label>Descripción</label>
+                    <textarea name="descripcion" rows="4" placeholder="Describe el producto" required></textarea>
+
+                    <label>Precio</label>
+                    <input type="number" name="precio" step="0.01" min="0" placeholder="Ej. 2200.00" required>
+
+                    <label>Stock</label>
+                    <input type="number" name="stock" min="0" placeholder="Ej. 100" required>
+
+                    <label>Imagen</label>
+                    <input type="text" name="imagen" placeholder="Ej. residencial.jpg">
+
+                    <label>Categoría</label>
+                    <select name="id_categoria" required>
+                        <option value="">Selecciona una categoría</option>
+
+                        {% for categoria in categorias %}
+                        <option value="{{ categoria.id_categoria }}">
+                            {{ categoria.nombre }}
+                        </option>
+                        {% endfor %}
+                    </select>
+
+                    <button type="submit">Crear producto</button>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Administradores | Panel Administrador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <div class="contenedor admin-header-contenido">
+            <div>
+                <h1>Administradores</h1>
+                <p>Consulta los usuarios con acceso al panel administrativo.</p>
+            </div>
+
+            <div class="admin-header-links">
+                <a href="{{ url_for('admin_dashboard') }}">Panel</a>
+                <a href="{{ url_for('admin_nuevo_admin') }}">Nuevo admin</a>
+                <a href="{{ url_for('inicio') }}">Ver tienda</a>
+                <a href="{{ url_for('logout') }}">Salir</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <div class="contenedor">
+
+            <section class="admin-tabla-seccion">
+
+                <div class="admin-seccion-titulo">
+                    <h2>Lista de administradores</h2>
+                    <p>Total de administradores registrados: {{ administradores|length }}</p>
+                </div>
+
+                {% if administradores %}
+
+                <div class="admin-tabla-contenedor">
+                    <table class="admin-tabla">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Correo</th>
+                                <th>Teléfono</th>
+                                <th>Rol</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for admin in administradores %}
+                            <tr>
+                                <td>#{{ admin.id_usuario }}</td>
+                                <td>{{ admin.nombre }}</td>
+                                <td>{{ admin.correo }}</td>
+                                <td>
+                                    {% if admin.telefono %}
+                                        {{ admin.telefono }}
+                                    {% else %}
+                                        Sin teléfono
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="estado-pedido estado-enviado">
+                                        {{ admin.rol }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% else %}
+
+                <div class="admin-vacio">
+                    <h3>No hay administradores registrados</h3>
+                    <p>Cuando se cree un administrador, aparecerá aquí.</p>
+                </div>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
